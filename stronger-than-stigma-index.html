@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Stronger Than Stigma: a digital mental-health help-seeking campaign for college students ages 18–24." />
+  <meta name="theme-color" content="#102a43" />
+  <title>Stronger Than Stigma</title>
+  <style>
+    :root {
+      --navy: #102a43;
+      --blue: #256d85;
+      --teal: #2a9d8f;
+      --mint: #dff7f1;
+      --sky: #eaf4fb;
+      --cream: #f8fbfa;
+      --white: #ffffff;
+      --ink: #203040;
+      --muted: #607080;
+      --line: #d8e4e8;
+      --danger: #b34747;
+      --shadow: 0 18px 45px rgba(16, 42, 67, 0.12);
+      --radius-lg: 26px;
+      --radius-md: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+    .skip-link {
+      position: fixed; left: 1rem; top: -4rem; z-index: 9999;
+      background: var(--navy); color: #fff; padding: .8rem 1rem; border-radius: 10px;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* Navigation */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(216,228,232,.9);
+    }
+    .nav-wrap {
+      min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .brand {
+      text-decoration: none; font-weight: 900; letter-spacing: -.03em; color: var(--navy); font-size: 1.25rem;
+    }
+    .brand span { color: var(--teal); }
+    .nav-links { display: flex; align-items: center; gap: 1.2rem; }
+    .nav-links a { text-decoration: none; font-weight: 750; font-size: .95rem; color: var(--navy); }
+    .nav-links a:hover, .nav-links a:focus { color: var(--teal); }
+    .menu-btn {
+      display: none; border: 0; background: var(--navy); color: #fff;
+      padding: .7rem .9rem; border-radius: 10px; font-weight: 800;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden; color: #fff;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(114, 216, 197, .35), transparent 30%),
+        radial-gradient(circle at 5% 100%, rgba(89, 162, 187, .35), transparent 34%),
+        linear-gradient(135deg, #102a43 0%, #184b63 52%, #237f7a 100%);
+      padding: 7.5rem 0 6.5rem;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: auto -8% -120px auto;
+      width: 420px; height: 420px; border: 1px solid rgba(255,255,255,.14); border-radius: 50%;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 3rem; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .45rem .8rem; border: 1px solid rgba(255,255,255,.3);
+      background: rgba(255,255,255,.1); border-radius: 999px;
+      font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .78rem;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6.2rem); line-height: .98; letter-spacing: -.055em;
+      margin: 1.1rem 0 1.2rem; max-width: 820px;
+    }
+    .hero-copy { max-width: 700px; font-size: 1.18rem; color: rgba(255,255,255,.88); }
+    .hero-actions { display: flex; gap: .9rem; flex-wrap: wrap; margin-top: 2rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      text-decoration: none; border: 0; border-radius: 12px; padding: .9rem 1.2rem;
+      font-weight: 850; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-light { background: #fff; color: var(--navy); box-shadow: 0 12px 30px rgba(0,0,0,.15); }
+    .btn-outline { border: 1px solid rgba(255,255,255,.5); color: #fff; background: rgba(255,255,255,.08); }
+    .hero-card {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+      backdrop-filter: blur(10px); border-radius: var(--radius-lg); padding: 1.4rem;
+      box-shadow: 0 24px 70px rgba(0,0,0,.18);
+    }
+    .hero-card .mini { background: rgba(255,255,255,.95); color: var(--ink); border-radius: 18px; padding: 1.25rem; margin-bottom: .85rem; }
+    .hero-card .mini:last-child { margin-bottom: 0; }
+    .mini strong { color: var(--navy); display: block; margin-bottom: .25rem; }
+
+    /* Sections */
+    section { padding: 5.6rem 0; }
+    .section-kicker { color: var(--teal); text-transform: uppercase; letter-spacing: .09em; font-weight: 900; font-size: .8rem; }
+    .section-head { max-width: 760px; margin-bottom: 2.2rem; }
+    h2 { color: var(--navy); font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -.04em; margin: .5rem 0 1rem; }
+    h3 { color: var(--navy); margin-top: 0; }
+    .lead { color: var(--muted); font-size: 1.08rem; }
+    .intro-panel {
+      display: grid; grid-template-columns: .85fr 1.15fr; gap: 2rem; align-items: start;
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 2.2rem; box-shadow: var(--shadow);
+    }
+    .intro-panel blockquote {
+      margin: 0; padding: 1.2rem 1.3rem; border-left: 5px solid var(--teal);
+      background: var(--mint); border-radius: 0 14px 14px 0; font-size: 1.1rem; font-weight: 750;
+    }
+
+    /* Campaign cards */
+    .campaign-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.1rem; }
+    .campaign-card {
+      grid-column: span 4; position: relative; overflow: hidden;
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius-md);
+      padding: 1.5rem; box-shadow: 0 10px 30px rgba(16,42,67,.08);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .campaign-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .campaign-card:nth-child(4), .campaign-card:nth-child(5) { grid-column: span 6; }
+    .num {
+      width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--teal)); color: #fff; font-weight: 900; margin-bottom: 1rem;
+    }
+    .caption {
+      margin-top: 1rem; padding: .9rem 1rem; border-radius: 12px; background: var(--sky);
+      color: #32536a; font-size: .95rem;
+    }
+
+    /* Myths */
+    .alt { background: #fff; }
+    .myth-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .myth, .fact { border-radius: var(--radius-md); padding: 1.35rem; border: 1px solid var(--line); }
+    .myth { background: #fff6f6; border-left: 6px solid var(--danger); }
+    .fact { background: var(--mint); border-left: 6px solid var(--teal); }
+    .tag { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 900; }
+    .myth .tag { color: var(--danger); }
+    .fact .tag { color: #177466; }
+
+    /* Signs / steps */
+    .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 1.5rem; }
+    .check-list { list-style: none; padding: 0; margin: 0; }
+    .check-list li { padding: .8rem 0 .8rem 2rem; border-bottom: 1px solid var(--line); position: relative; }
+    .check-list li:last-child { border-bottom: 0; }
+    .check-list li::before { content: "✓"; position: absolute; left: .15rem; color: var(--teal); font-weight: 900; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 1.45rem; }
+    .step span { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 900; margin-bottom: .9rem; }
+
+    /* Quiz */
+    .quiz-wrap {
+      display: grid; grid-template-columns: .8fr 1.2fr; gap: 1.3rem; align-items: stretch;
+    }
+    .quiz-card { background: var(--navy); color: #fff; border-radius: var(--radius-lg); padding: 2rem; }
+    .quiz-card h2 { color: #fff; }
+    .quiz { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow); }
+    .quiz-option {
+      width: 100%; text-align: left; border: 1px solid var(--line); background: var(--sky);
+      border-radius: 12px; padding: 1rem; margin-bottom: .8rem; cursor: pointer; font-weight: 700;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .quiz-option:hover { background: var(--mint); transform: translateX(3px); }
+    .quiz-feedback { min-height: 54px; margin: .8rem 0 0; padding: 1rem; border-radius: 12px; background: #f3f7f8; }
+
+    /* Resources */
+    .resource-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .resource-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 1.4rem; }
+    .resource-card .icon { font-size: 2rem; }
+    .urgent { margin-top: 1rem; background: #fff3f3; border: 2px solid #e2a2a2; }
+    .action-card { margin-top: 1.3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .action-card label { display: block; font-weight: 800; color: var(--navy); margin-bottom: .35rem; }
+    input, textarea {
+      width: 100%; border: 1px solid #b9cbd1; border-radius: 10px; padding: .85rem; background: #fff;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .save-btn { background: var(--teal); color: #fff; margin-top: .8rem; }
+    .save-message { font-weight: 750; color: #17685e; }
+
+    footer { background: var(--navy); color: rgba(255,255,255,.88); padding: 2.4rem 0; }
+    footer strong { color: #fff; }
+    .small { font-size: .9rem; color: rgba(255,255,255,.68); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .intro-panel, .quiz-wrap, .action-card { grid-template-columns: 1fr; }
+      .campaign-card, .campaign-card:nth-child(4), .campaign-card:nth-child(5) { grid-column: span 6; }
+      .resource-grid, .steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .menu-btn { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; top: 74px; left: 0; right: 0; padding: 1rem 4%;
+        background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .hero { padding: 5.7rem 0 4.8rem; }
+      .hero-card { display: none; }
+      section { padding: 4.3rem 0; }
+      .campaign-card, .campaign-card:nth-child(4), .campaign-card:nth-child(5) { grid-column: 1 / -1; }
+      .myth-grid, .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home">Stronger <span>Than Stigma</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#campaign">Campaign</a>
+        <a href="#myths">Myths & Facts</a>
+        <a href="#signs">Warning Signs</a>
+        <a href="#friend">Help a Friend</a>
+        <a href="#resources">Get Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">College mental health campaign</p>
+          <h1>Seeking help is a sign of strength.</h1>
+          <p class="hero-copy">Stress, anxiety, depression, and loneliness can affect anyone. You do not have to wait until things feel unbearable to reach out.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="#resources">Find support</a>
+            <a class="btn btn-outline" href="#campaign">Explore the campaign</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Campaign highlights">
+          <div class="mini"><strong>You are not weak.</strong> Mental health is part of health.</div>
+          <div class="mini"><strong>You are not alone.</strong> Many college students face similar pressures.</div>
+          <div class="mini"><strong>You can take one step.</strong> A conversation can be the beginning of support.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section>
+      <div class="container intro-panel">
+        <div>
+          <p class="section-kicker">Main message</p>
+          <h2>You are human, and support is available.</h2>
+        </div>
+        <div>
+          <p class="lead">Mental health stigma can make students hide what they are experiencing. This campaign normalizes help-seeking, improves awareness of support options, and encourages students to reach out before concerns become a crisis.</p>
+          <blockquote>“Asking for help is not giving up. It is choosing to take care of yourself.”</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="campaign" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Five coordinated campaign pieces</p>
+          <h2>Small messages. One clear goal.</h2>
+          <p class="lead">Each piece addresses a different barrier to help-seeking while reinforcing one consistent message: mental health care is health care.</p>
+        </div>
+        <div class="campaign-grid">
+          <article class="campaign-card">
+            <span class="num">01</span>
+            <h3>It is okay to ask for help</h3>
+            <p>You do not need to prove that your pain is “serious enough.” Reaching out early can make the next step feel possible.</p>
+            <p class="caption"><strong>Campaign caption:</strong> Asking for support is not giving up. It is choosing to care for yourself.</p>
+          </article>
+          <article class="campaign-card">
+            <span class="num">02</span>
+            <h3>Myth vs. fact</h3>
+            <p><strong>Myth:</strong> Counseling is only for a crisis.<br><strong>Fact:</strong> Students can seek support for stress, anxiety, relationships, grief, loneliness, or feeling overwhelmed.</p>
+            <p class="caption"><strong>Campaign caption:</strong> You do not have to wait for a crisis to talk to someone.</p>
+          </article>
+          <article class="campaign-card">
+            <span class="num">03</span>
+            <h3>Notice the signs</h3>
+            <p>Changes in sleep, concentration, motivation, mood, appetite, or social connection may be signs that extra support could help.</p>
+            <p class="caption"><strong>Campaign caption:</strong> A difficult week can pass. A difficult pattern deserves attention.</p>
+          </article>
+          <article class="campaign-card">
+            <span class="num">04</span>
+            <h3>Help a friend</h3>
+            <p>Listen without judging. Ask how they are doing. Encourage support. Follow up later. You do not need perfect words to show that you care.</p>
+            <p class="caption"><strong>Campaign caption:</strong> Your check-in may be the moment a friend realizes they are not alone.</p>
+          </article>
+          <article class="campaign-card">
+            <span class="num">05</span>
+            <h3>Take one next step</h3>
+            <p>Email your campus counseling center, make an appointment, talk with a trusted person, or save a crisis resource in your phone.</p>
+            <p class="caption"><strong>Campaign caption:</strong> One small action today can make tomorrow feel more manageable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="myths">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Campaign piece 2</p>
+          <h2>Replace stigma with accurate information.</h2>
+          <p class="lead">Misinformation can discourage students from seeking care. Clear facts make support feel safer and more normal.</p>
+        </div>
+        <div class="myth-grid">
+          <article class="myth"><span class="tag">Myth</span><h3>Strong people handle problems alone.</h3><p>This belief can make students hide concerns and delay support.</p></article>
+          <article class="fact"><span class="tag">Fact</span><h3>Asking for help is a responsible action.</h3><p>Reaching out demonstrates self-awareness and can prevent concerns from becoming more severe.</p></article>
+          <article class="myth"><span class="tag">Myth</span><h3>Counseling is only useful during a crisis.</h3><p>Students may think they must wait until their situation becomes unbearable.</p></article>
+          <article class="fact"><span class="tag">Fact</span><h3>Support can help at any stage.</h3><p>Counseling can help with stress, adjustment, anxiety, grief, relationships, and more.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="signs" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Campaign piece 3</p>
+          <h2>Know the warning signs.</h2>
+          <p class="lead">One difficult day does not automatically mean someone has a mental health condition. Lasting changes that interfere with daily life may be a reason to seek support.</p>
+        </div>
+        <div class="two-col">
+          <article class="panel">
+            <h3>Emotional and social signs</h3>
+            <ul class="check-list">
+              <li>Persistent sadness, fear, worry, or hopelessness</li>
+              <li>Loss of interest in activities</li>
+              <li>Withdrawal from friends or family</li>
+              <li>Feeling overwhelmed or unable to cope</li>
+              <li>Strong mood changes or irritability</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>Academic and physical signs</h3>
+            <ul class="check-list">
+              <li>Difficulty concentrating or completing assignments</li>
+              <li>Major changes in sleep or appetite</li>
+              <li>Frequent absences or falling grades</li>
+              <li>Constant exhaustion or low motivation</li>
+              <li>Using substances to cope</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <div class="container quiz-wrap">
+        <div class="quiz-card">
+          <p class="section-kicker" style="color:#9ee7d9">Interactive stigma check</p>
+          <h2>Which statement is true?</h2>
+          <p>This activity helps students recognize beliefs that may discourage help-seeking.</p>
+        </div>
+        <div class="quiz" role="group" aria-label="Mental health stigma quiz">
+          <button class="quiz-option" data-answer="incorrect">People should solve mental health problems alone.</button>
+          <button class="quiz-option" data-answer="correct">Seeking help can be a responsible and healthy decision.</button>
+          <button class="quiz-option" data-answer="incorrect">Counseling is only useful when someone is in immediate danger.</button>
+          <p id="quizFeedback" class="quiz-feedback" aria-live="polite">Choose one statement.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="friend" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Campaign piece 4</p>
+          <h2>Help a friend without needing perfect words.</h2>
+        </div>
+        <div class="steps">
+          <article class="step"><span>1</span><h3>Notice</h3><p>Choose a private moment and describe what you have noticed with care.</p></article>
+          <article class="step"><span>2</span><h3>Listen</h3><p>Let them talk without judging, interrupting, or minimizing their experience.</p></article>
+          <article class="step"><span>3</span><h3>Connect</h3><p>Encourage support and offer to help them find a counseling or wellness resource.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Campaign piece 5</p>
+          <h2>Take one next step today.</h2>
+          <p class="lead">You do not need to wait until your situation becomes a crisis. Reaching out early can make the next step feel more manageable.</p>
+        </div>
+        <div class="resource-grid">
+          <article class="resource-card"><div class="icon">🏫</div><h3>Campus counseling</h3><p>Search your college website for “counseling center,” “student wellness,” or “mental health services.”</p></article>
+          <article class="resource-card"><div class="icon">📞</div><h3>988 Lifeline</h3><p>In the United States, call or text <strong>988</strong> for immediate mental health or suicide-related crisis support.</p></article>
+          <article class="resource-card"><div class="icon">🤝</div><h3>Trusted support</h3><p>Contact a trusted friend, family member, adviser, resident assistant, professor, counselor, or health professional.</p></article>
+        </div>
+        <article class="resource-card urgent"><h3>Immediate danger</h3><p>If you or another person is in immediate danger, call 911 or go to the nearest emergency department.</p></article>
+
+        <div class="action-card">
+          <div class="panel">
+            <h3>Create a personal action card</h3>
+            <label for="supportName">A person or office I can contact</label>
+            <input id="supportName" type="text" placeholder="Counseling center, friend, family member..." />
+            <label for="nextStep" style="margin-top:.8rem">My next step</label>
+            <textarea id="nextStep" placeholder="Send an email, make an appointment, talk after class..."></textarea>
+            <button id="savePlan" class="btn save-btn" type="button">Save on this device</button>
+            <p id="saveMessage" class="save-message" aria-live="polite"></p>
+          </div>
+          <div class="panel">
+            <h3>Remember</h3>
+            <p>This campaign provides general education and does not diagnose or replace professional care.</p>
+            <p class="caption"><strong>You deserve support before the situation becomes unbearable.</strong></p>
+            <p>Saving one helpful number or sending one message today can make support easier to access later.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Stronger Than Stigma</strong> — a college mental health communication campaign.</p>
+      <p class="small">Created by Anish Dhungana. This educational website is not a substitute for professional diagnosis or treatment.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    const feedback = document.getElementById('quizFeedback');
+    document.querySelectorAll('.quiz-option').forEach(button => {
+      button.addEventListener('click', () => {
+        const correct = button.dataset.answer === 'correct';
+        feedback.textContent = correct
+          ? 'Correct. Seeking help is a healthy and responsible decision. Early support can protect well-being and academic success.'
+          : 'Not quite. This belief can increase stigma and delay support. Students do not need to handle mental health concerns alone or wait for a crisis.';
+        feedback.style.background = correct ? '#dff7f1' : '#fff3f3';
+        feedback.style.borderLeft = `5px solid ${correct ? '#2a9d8f' : '#b34747'}`;
+      });
+    });
+
+    const supportName = document.getElementById('supportName');
+    const nextStep = document.getElementById('nextStep');
+    const saveMessage = document.getElementById('saveMessage');
+    try {
+      const saved = JSON.parse(localStorage.getItem('strongerThanStigmaPlan') || '{}');
+      supportName.value = saved.supportName || '';
+      nextStep.value = saved.nextStep || '';
+    } catch (_) {}
+
+    document.getElementById('savePlan').addEventListener('click', () => {
+      if (!supportName.value.trim() && !nextStep.value.trim()) {
+        saveMessage.textContent = 'Add at least one part of your plan before saving.';
+        return;
+      }
+      try {
+        localStorage.setItem('strongerThanStigmaPlan', JSON.stringify({
+          supportName: supportName.value.trim(),
+          nextStep: nextStep.value.trim()
+        }));
+        saveMessage.textContent = 'Your personal action card was saved privately in this browser.';
+      } catch (_) {
+        saveMessage.textContent = 'This browser could not save the plan. Copy it into your phone notes instead.';
+      }
+    });
+  </script>
+</body>
+</html>
