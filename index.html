@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Stronger Than Stigma: a digital mental health help-seeking campaign for college students ages 18-24." />
+  <title>Stronger Than Stigma</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero" id="home">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home">Stronger Than Stigma</a>
+      <button id="menuButton" class="menu-button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <div id="navLinks" class="nav-links">
+        <a href="#campaign">Campaign</a>
+        <a href="#myths">Myths</a>
+        <a href="#support">Support</a>
+        <a href="#resources">Resources</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">A digital campaign for college students ages 18-24</p>
+      <h1>Asking for help is a sign of strength.</h1>
+      <p class="hero-copy">Stress, anxiety, depression, and loneliness can affect anyone. You do not have to wait until things feel unbearable to reach out.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#support">Find support</a>
+        <a class="button secondary" href="#campaign">Explore the campaign</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro section">
+      <div>
+        <p class="section-label">Main message</p>
+        <h2>You are not weak. You are human.</h2>
+      </div>
+      <p>Mental health stigma can make students hide what they are experiencing. This campaign normalizes help-seeking, improves awareness of support options, and reminds students that reaching out early can protect their well-being and academic success.</p>
+    </section>
+
+    <section id="campaign" class="section">
+      <p class="section-label">Five coordinated campaign pieces</p>
+      <h2>Small messages. One clear goal.</h2>
+      <div class="card-grid">
+        <article class="campaign-card">
+          <span class="number">01</span>
+          <h3>It is okay to ask for help</h3>
+          <p>You do not need to prove that your pain is “serious enough.” Talking to someone early can make the next step feel possible.</p>
+          <p class="caption"><strong>Campaign caption:</strong> Asking for support is not giving up. It is choosing to take care of yourself.</p>
+        </article>
+        <article class="campaign-card">
+          <span class="number">02</span>
+          <h3>Myth vs. fact</h3>
+          <p><strong>Myth:</strong> Counseling is only for a crisis.<br><strong>Fact:</strong> Students can seek support for stress, anxiety, relationships, grief, loneliness, or simply feeling overwhelmed.</p>
+          <p class="caption"><strong>Campaign caption:</strong> You do not have to wait for a crisis to talk to someone.</p>
+        </article>
+        <article class="campaign-card">
+          <span class="number">03</span>
+          <h3>Notice the signs</h3>
+          <p>Changes in sleep, concentration, motivation, mood, appetite, or social connection may be signs that extra support could help.</p>
+          <p class="caption"><strong>Campaign caption:</strong> A difficult week can pass. A difficult pattern deserves attention.</p>
+        </article>
+        <article class="campaign-card">
+          <span class="number">04</span>
+          <h3>Help a friend</h3>
+          <p>Listen without judging. Ask how they are doing. Encourage support. Follow up later. You do not need perfect words to show that you care.</p>
+          <p class="caption"><strong>Campaign caption:</strong> Your check-in may be the moment a friend realizes they are not alone.</p>
+        </article>
+        <article class="campaign-card">
+          <span class="number">05</span>
+          <h3>Take one next step</h3>
+          <p>Email your campus counseling center, make an appointment, talk with a trusted person, or save a crisis resource in your phone.</p>
+          <p class="caption"><strong>Campaign caption:</strong> One small action today can make tomorrow feel more manageable.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="myths" class="section split-section">
+      <div>
+        <p class="section-label">Interactive stigma check</p>
+        <h2>Which statement is true?</h2>
+        <p>Select an answer to reveal the explanation.</p>
+      </div>
+      <div class="quiz" role="group" aria-label="Mental health stigma quiz">
+        <button class="quiz-option" data-answer="incorrect">People should solve mental health problems alone.</button>
+        <button class="quiz-option" data-answer="correct">Seeking help can be a responsible and healthy decision.</button>
+        <button class="quiz-option" data-answer="incorrect">Counseling is only useful when someone is in immediate danger.</button>
+        <p id="quizFeedback" class="quiz-feedback" aria-live="polite">Choose one statement.</p>
+      </div>
+    </section>
+
+    <section id="support" class="section support-section">
+      <p class="section-label">A simple support plan</p>
+      <h2>Pause. Connect. Continue.</h2>
+      <div class="steps">
+        <div><span>1</span><h3>Pause</h3><p>Name what you are feeling without judging yourself.</p></div>
+        <div><span>2</span><h3>Connect</h3><p>Reach out to a counselor, trusted person, adviser, or support line.</p></div>
+        <div><span>3</span><h3>Continue</h3><p>Follow through with one manageable next step and check in again.</p></div>
+      </div>
+    </section>
+
+    <section id="resources" class="section resource-section">
+      <div>
+        <p class="section-label">Resources</p>
+        <h2>Support is available.</h2>
+        <p>For routine support, contact your college counseling or student wellness center. For immediate mental health or suicide-related crisis support in the United States, call or text <strong>988</strong>.</p>
+      </div>
+      <div class="resource-box">
+        <h3>Your personal action card</h3>
+        <label for="supportName">A person or office I can contact:</label>
+        <input id="supportName" type="text" placeholder="Counseling center, friend, family member..." />
+        <label for="nextStep">My next step:</label>
+        <textarea id="nextStep" rows="3" placeholder="Send an email, make an appointment, talk after class..."></textarea>
+        <button id="savePlan" class="button primary" type="button">Save on this device</button>
+        <p id="saveMessage" class="save-message" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Stronger Than Stigma</strong> — a student health communication campaign.</p>
+    <p class="small">This educational website is not a substitute for professional diagnosis or treatment. In an emergency, call 911.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
